@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pravin G — Security Researcher &amp; Systems Engineer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Pravin G</h1>
+    <p class="subtitle">Security Researcher &amp; Systems Engineer &middot; Integrated M.Tech CS, SSN College of Engineering</p>
+    <p>C/C++ codec &amp; parser memory-safety hardening, cryptographic wire-format verification, formal methods (Tamarin, Lean 4, Z3), and software supply-chain security.</p>
+    <div class="links">
+      <a href="https://github.com/PRAVIN-952006">GitHub</a>
+      <a href="https://www.npmjs.com/package/@pravin-952006/mcp-audit">npm</a>
+      <a href="https://crates.io/crates/wirelint">crates.io</a>
+      <a href="Pravin_G_Security_CV.pdf">CV (PDF)</a>
+    </div>
+  </header>
+  <section>
+    <h2>Technical Write-Ups</h2>
+    <ul class="clean">
+      <li><a href="posts/mcp-supply-chain-audit.html"><strong>80% of Top GitHub MCP Servers Recommend Unpinned Runners</strong></a> &mdash; Empirical audit of top 20 starred MCP servers (&ge;3.5k stars) with <code>@pravin-952006/mcp-audit</code>.</li>
+      <li><a href="posts/codec-memory-safety-hardening.html"><strong>Hardening Production C/C++ Codecs &amp; Archives with Safe Buffers &amp; NEON Tail Guards</strong></a> &mdash; Field notes from <code>libzip</code>, <code>libultrahdr</code>, <code>libwebp</code>, and <code>libjxl</code>.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Published Security Tools</h2>
+    <div class="grid">
+      <div class="card"><div class="card-title"><a href="https://github.com/PRAVIN-952006/mcp-audit">mcp-audit</a></div><div class="card-meta">TypeScript &middot; npm &middot; GitHub Action &middot; 0 deps</div><p>21-rule MCP security scanner, live stdio/HTTP prober, Unicode Tag decoder, auto-hardener, and SHA-256 rug-pull lockfile (SARIF 2.1.0).</p></div>
+      <div class="card"><div class="card-title"><a href="https://github.com/PRAVIN-952006/wirelint">wirelint</a></div><div class="card-meta">Rust &middot; crates.io &middot; 0 deps &middot; 15 ns DER</div><p>Fail-closed structural auditor for ASN.1 DER (15 ns/op), RFC 7515 JWS/JWT (463 ns/op), and RFC 8949/8152 COSE CBOR (70 ns/op).</p></div>
+      <div class="card"><div class="card-title"><a href="https://github.com/PRAVIN-952006/sessionveil">SessionVeil</a></div><div class="card-meta">TypeScript &middot; CLI &middot; Vite</div><p>Structure-preserving secret sanitizer and residual-leak verifier for AI coding-agent transcripts and MCP/OTel traces.</p></div>
+      <div class="card"><div class="card-title"><a href="https://github.com/PRAVIN-952006/supplyguard">SupplyGuard</a> &amp; <a href="https://github.com/PRAVIN-952006/actionscope">ActionScope</a></div><div class="card-meta">Python &middot; CycloneDX/SPDX &middot; GitHub Actions</div><p>Offline SBOM policy auditing and fail-closed GitHub Actions permission analysis.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Upstream C/C++ Security Contributions</h2>
+    <ul class="clean">
+      <li><span class="pill merged">MERGED</span><strong>nih-at/libzip</strong> &mdash; Seek overflow (<a href="https://github.com/nih-at/libzip/pull/657">#657</a>) &amp; compression overflow/UB (<a href="https://github.com/nih-at/libzip/pull/659">#659</a>); atomic extra-field (<a href="https://github.com/nih-at/libzip/pull/658">#658</a>).</li>
+      <li><span class="pill open">APPROVED / REVIEW</span><strong>google/libultrahdr</strong> &mdash; Safe Buffers (<a href="https://github.com/google/libultrahdr/pull/527">#527</a>, <a href="https://github.com/google/libultrahdr/pull/528">#528</a>), ARM64 NEON tail guard (<a href="https://github.com/google/libultrahdr/pull/531">#531</a>), crop/resize (<a href="https://github.com/google/libultrahdr/pull/532">#532</a>), EXIF (<a href="https://github.com/google/libultrahdr/pull/533">#533</a>), GainLUT (<a href="https://github.com/google/libultrahdr/pull/534">#534</a>).</li>
+      <li><span class="pill open">GERRIT</span><strong>webm/libwebp</strong> &mdash; ARM64 NEON rescaler overflow (<a href="https://chromium-review.googlesource.com/c/webm/libwebp/+/8869769">CL 8869769</a>), SharpYUV (<a href="https://chromium-review.googlesource.com/c/webm/libwebp/+/8869770">CL 8869770</a>), demux (<a href="https://chromium-review.googlesource.com/c/webm/libwebp/+/8867389">CL 8867389</a>).</li>
+      <li><span class="pill open">OPEN</span><strong>libjxl/libjxl</strong> &mdash; <code>jxl::Span</code> Safe Buffers across APNG, PNM/PGX, GIF/JPG, and JXL (<a href="https://github.com/libjxl/libjxl/pull/5170">#5170</a>, <a href="https://github.com/libjxl/libjxl/pull/5185">#5185</a>, <a href="https://github.com/libjxl/libjxl/pull/5187">#5187</a>, <a href="https://github.com/libjxl/libjxl/pull/5188">#5188</a>).</li>
+    </ul>
+  </section>
+  <footer>&copy; 2026 Pravin G &middot; Zero JS, zero tracking.</footer>
+</main>
+</body>
+</html>

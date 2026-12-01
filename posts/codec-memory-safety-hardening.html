@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardening Production C/C++ Codecs &amp; Archives — Pravin G</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">&larr; Back to pravin-952006.github.io</a>
+  <header>
+    <h1>Hardening Production C/C++ Codecs &amp; Archives with Safe Buffers &amp; NEON Tail Guards</h1>
+    <p class="subtitle">Field notes from upstream patches in <code>libzip</code>, <code>libultrahdr</code>, <code>libwebp</code>, and <code>libjxl</code> &middot; Dec 2026</p>
+  </header>
+
+  <p>Image codecs and archive parsers sit directly on untrusted network boundaries&mdash;browsers, mobile galleries, and server-side upload pipelines decode attacker-controlled bytes in C and C++. Across recent upstream hardening work in <code>nih-at/libzip</code>, <code>google/libultrahdr</code>, <code>webm/libwebp</code>, and <code>libjxl/libjxl</code>, four recurring bug classes kept reappearing.</p>
+
+  <h2>1. Signed/Unsigned Size &amp; Seek Overflow in Archive Parsers (<code>libzip</code>)</h2>
+  <p>In <a href="https://github.com/nih-at/libzip/pull/657">nih-at/libzip#657</a> and <a href="https://github.com/nih-at/libzip/pull/659">nih-at/libzip#659</a> (both merged upstream), unchecked arithmetic in data-descriptor seeking (<code>central_compressed_size &gt; ZIP_INT64_MAX</code>) and compression <code>maximum_compressed_size()</code> calculations allowed signed/unsigned overflow before bounds checks ran. Switching to explicit checked-addition macros (<code>UNSIGNED_ADD_FITS</code> / <code>ASSIGN_UNSIGNED_ADD_FITS</code>) eliminates the UB without altering fast-path performance.</p>
+
+  <h2>2. Migrating Legacy Decoders to Bounds-Checked Spans (<code>libjxl</code> &amp; <code>libultrahdr</code>)</h2>
+  <p>Raw pointer arithmetic (<code>ptr += len</code>, <code>data[i]</code>) makes every parser loop a single off-by-one away from heap out-of-bounds reads. In <a href="https://github.com/libjxl/libjxl/pull/5185">libjxl#5185</a> (APNG), <a href="https://github.com/libjxl/libjxl/pull/5187">libjxl#5187</a> (PNM/PGX), and <a href="https://github.com/libjxl/libjxl/pull/5188">libjxl#5188</a> (GIF/JPG), migrating raw pointers to <code>jxl::Span</code> and <code>Span::subspan</code> drove Clang <code>-Wunsafe-buffer-usage</code> diagnostics down to <strong>0</strong> per file. Similarly, <a href="https://github.com/google/libultrahdr/pull/527">libultrahdr#527</a> and <a href="https://github.com/google/libultrahdr/pull/528">#528</a> migrated <code>jpegrutils</code> and ICC profile parsing to <code>std::vector</code>/<code>std::string_view</code> under <code>-Werror=unsafe-buffer-usage</code> while fixing unaligned ICC tag-offset UB.</p>
+
+  <h2>3. ARM64 NEON Tail-Handling &amp; 32-Bit Signed Overflow (<code>libwebp</code> &amp; <code>libultrahdr</code>)</h2>
+  <p>SIMD kernels frequently assume widths are multiples of 16 pixels or accumulate intermediate products in 32-bit signed integers. In <a href="https://github.com/google/libultrahdr/pull/531">libultrahdr#531</a> (approved upstream), keeping full 16-pixel blocks on NEON while handling non-mod-16 tails safely with dedicated 18-pixel and stride-17 tests eliminated tail over-reads without regressing throughput. In <a href="https://chromium-review.googlesource.com/c/webm/libwebp/+/8869769">webm/libwebp CL 8869769</a>, fixing 32-bit signed overflow in <code>RescalerExportRowShrink_NEON</code> caught an ARM64-specific UB path (with maintainer companion test CL 8872217).</p>
+
+  <h2>Takeaway</h2>
+  <p>Enabling <code>-Wunsafe-buffer-usage</code> incrementally per translation unit, pairing every fix with minimal ASan/UBSan regression tests, and auditing ARM64 NEON tails alongside scalar fallbacks catches high-impact memory-safety bugs cleanly before they become production CVEs.</p>
+</main>
+</body>
+</html>

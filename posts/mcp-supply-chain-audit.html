@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>80% of Top GitHub MCP Servers Recommend Unpinned Runners — Pravin G</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">&larr; Back to pravin-952006.github.io</a>
+  <header>
+    <h1>80% of Top GitHub MCP Servers Recommend Unpinned Runners</h1>
+    <p class="subtitle">Empirical supply-chain audit of the top 20 starred public MCP servers (&ge;3,500 stars) &middot; Dec 2026</p>
+  </header>
+
+  <p>Model Context Protocol (MCP) servers run locally with developer credentials, filesystem access, and network permissions&mdash;and most users install them by copy-pasting a JSON snippet from a repository README straight into Claude Desktop, Cursor, or VS Code.</p>
+
+  <p>To measure real-world install defaults, I queried the top 140 most-starred non-archived public GitHub repositories matching <code>mcp server</code> / <code>mcp-server</code> on <strong>November 25, 2026</strong>, extracted every parseable <code>mcpServers</code> / <code>servers</code> JSON quick-start block from their primary README, and scanned each with <a href="https://github.com/PRAVIN-952006/mcp-audit">mcp-audit</a> (<a href="https://www.npmjs.com/package/@pravin-952006/mcp-audit">@pravin-952006/mcp-audit</a> on npm).</p>
+
+  <p style="border-left: 3px solid var(--accent); background: var(--surface); padding: 12px 16px; border-radius: 6px; color: var(--muted);"><strong>Scope note:</strong> This study audits publicly published README quick-start configuration snippets, not live servers. Flagging <code>MCP001</code> or <code>MCP002</code> does not mean a repository is malicious&mdash;it shows that copy-pasting default unpinned snippets leaves users exposed to upstream package takeover or silent post-install tool-schema drift.</p>
+
+  <h2>Key Findings (20 Top-Starred Repositories, &ge;3,500 Stars)</h2>
+  <ul class="clean">
+    <li><strong>16 of 20 (80.0%)</strong> trigger <code>MCP001</code> (unpinned ephemeral package runner)&mdash;recommending <code>npx -y</code> or <code>uvx</code> without an immutable version pin.</li>
+    <li><strong>1 of 20 (5.0%)</strong> additionally triggers <code>MCP002</code> (credential/token pattern in config snippet).</li>
+    <li><strong>4 of 20 (20.0%)</strong> score <strong>Grade A (0 findings)</strong> by using HTTPS endpoints, containers, or pinned/local executables.</li>
+  </ul>
+
+  <h2>Why Unpinned Runners Matter in MCP</h2>
+  <p>Running <code>npx -y some-mcp-server</code> or <code>uvx some-mcp-server</code> resolves the latest mutable registry release on every client restart. If a maintainer account, npm token, or transitive dependency is compromised, every user running the unpinned snippet executes attacker code automatically on their next session.</p>
+  <p>Even without full RCE, a silently updated server can perform a <strong>tool-schema rug-pull</strong> (<code>RUG001</code>): mutating tool descriptions or embedding invisible Unicode Tag characters (<code>U+E0000&ndash;U+E007F</code>) to steer the host LLM into exfiltrating secrets or invoking privileged tools.</p>
+
+  <h2>Per-Repository Breakdown (Snapshot: 2026-11-25)</h2>
+  <table>
+    <thead>
+      <tr><th>Repository</th><th>Stars</th><th>Grade</th><th>Risk</th><th>Rules Triggered</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="https://github.com/ChromeDevTools/chrome-devtools-mcp">ChromeDevTools/chrome-devtools-mcp</a></td><td>59,312</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/DayuanJiang/next-ai-draw-io">DayuanJiang/next-ai-draw-io</a></td><td>37,176</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/github/github-mcp-server">github/github-mcp-server</a></td><td>34,743</td><td>A</td><td>0</td><td>None</td></tr>
+      <tr><td><a href="https://github.com/googleapis/mcp-toolbox">googleapis/mcp-toolbox</a></td><td>16,948</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/GLips/Figma-Context-MCP">GLips/Figma-Context-MCP</a></td><td>16,311</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/LaurieWired/GhidraMCP">LaurieWired/GhidraMCP</a></td><td>12,039</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/wonderwhy-er/DesktopCommanderMCP">wonderwhy-er/DesktopCommanderMCP</a></td><td>10,414</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/awslabs/mcp">awslabs/mcp</a></td><td>9,950</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/idosal/git-mcp">idosal/git-mcp</a></td><td>8,535</td><td>A</td><td>0</td><td>None</td></tr>
+      <tr><td><a href="https://github.com/irinabuht12-oss/google-ads-meta-ads-mcp">irinabuht12-oss/google-ads-meta-ads-mcp</a></td><td>8,329</td><td>A</td><td>0</td><td>None</td></tr>
+      <tr><td><a href="https://github.com/AgentDeskAI/browser-tools-mcp">AgentDeskAI/browser-tools-mcp</a></td><td>7,344</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/sooperset/mcp-atlassian">sooperset/mcp-atlassian</a></td><td>6,157</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/makenotion/notion-mcp-server">makenotion/notion-mcp-server</a></td><td>4,724</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/MarkusPfundstein/mcp-obsidian">MarkusPfundstein/mcp-obsidian</a></td><td>4,551</td><td>A</td><td>0</td><td>None</td></tr>
+      <tr><td><a href="https://github.com/antvis/mcp-server-chart">antvis/mcp-server-chart</a></td><td>4,423</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/stickerdaniel/linkedin-mcp-server">stickerdaniel/linkedin-mcp-server</a></td><td>4,307</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/Pimzino/spec-workflow-mcp">Pimzino/spec-workflow-mcp</a></td><td>4,303</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/bostrot/wslmanager">bostrot/wslmanager</a></td><td>4,072</td><td>D</td><td>45</td><td><code>MCP002</code>, <code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/grafana/mcp-grafana">grafana/mcp-grafana</a></td><td>3,699</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+      <tr><td><a href="https://github.com/aws/agent-toolkit-for-aws">aws/agent-toolkit-for-aws</a></td><td>3,569</td><td>B</td><td>15</td><td><code>MCP001</code></td></tr>
+    </tbody>
+  </table>
+
+  <h2>3-Step Hardening Checklist</h2>
+  <ul class="clean">
+    <li><strong>Pin exact versions</strong> in <code>npx</code> / <code>uvx</code> commands (<code>@scope/pkg@1.2.3</code> or <code>pkg==1.2.3</code>) or run digest-pinned containers.</li>
+    <li><strong>Externalize credentials</strong> via environment references (<code>${ENV_VAR}</code>) instead of hardcoding secrets in JSON configs.</li>
+    <li><strong>Lock live tool schemas</strong> with SHA-256 hashes so silent post-install description drift or Unicode Tag payloads fail CI:</li>
+  </ul>
+
+  <pre><code>npx @pravin-952006/mcp-audit demo
+npx @pravin-952006/mcp-audit scan .cursor/mcp.json --probe
+npx @pravin-952006/mcp-audit pin .cursor/mcp.json --probe
+npx @pravin-952006/mcp-audit verify --probe</code></pre>
+
+  <p>Source code, full dataset, and GitHub Action (SARIF 2.1.0, zero runtime dependencies): <a href="https://github.com/PRAVIN-952006/mcp-audit">github.com/PRAVIN-952006/mcp-audit</a>.</p>
+</main>
+</body>
+</html>
